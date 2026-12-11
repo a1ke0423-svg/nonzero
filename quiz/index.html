@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先延ばしの14問チェック（無料）｜NonZero（ノンゼロ）</title>
+<meta name="description" content="先延ばしのタイプを14の質問でチェック。登録なし・無料で結果まで見られます。28日チャレンジの最初の3日間も無料です。">
+<style>
+  :root{--bg:#f7f3ec;--surface:#fffdf9;--text:#2e2620;--dim:#6f6156;--accent:#b85c28;--accent-soft:#f9e9dc;--border:#e5dacb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 48px}
+  header{padding:28px 0 8px}
+  .logo{font-weight:700;font-size:20px;letter-spacing:.02em}
+  .logo span{color:var(--accent)}
+  .logo a{color:inherit;text-decoration:none}
+  .kicker{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.06em;margin:0 0 6px}
+  h1{font-size:28px;line-height:1.45;margin:0 0 14px}
+  h2{font-size:21px;line-height:1.5;margin:0 0 12px}
+  p{margin:0 0 12px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:0 0 14px}
+  .note{font-size:14px;color:var(--dim)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 28px;margin:8px 0;border:none;font-size:16px;cursor:pointer;font-family:inherit}
+  .btn.sub{background:var(--surface);color:var(--accent);border:1px solid var(--accent)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .steps{display:grid;gap:10px;margin:16px 0}
+  .step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;font-size:15px}
+  .step b{color:var(--accent);margin-right:8px}
+  .freebox{background:var(--accent-soft);border-radius:12px;padding:14px 18px;margin:18px 0}
+  .freebox h3{margin:0 0 6px;font-size:16px}
+  .freebox p{margin:0 0 8px;font-size:15px}
+  .freebox p:last-child{margin-bottom:0}
+  .medical{border:1px solid var(--border);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--dim);margin:18px 0}
+  .qcount{color:var(--dim);font-size:14px;margin:0 0 4px}
+  .qtext{font-size:20px;font-weight:700;line-height:1.55;margin:0 0 16px}
+  .choices{display:grid;gap:10px}
+  .choice{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:16px;cursor:pointer;font-family:inherit;color:var(--text);line-height:1.6}
+  .choice:hover{border-color:var(--accent)}
+  .backlink{background:none;border:none;color:var(--accent);cursor:pointer;font-size:14px;padding:0;margin-top:16px;font-family:inherit;text-decoration:underline}
+  .badge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:2px 14px;font-size:13px;font-weight:700;margin-bottom:8px}
+  .typename{font-size:24px;font-weight:700;margin:0 0 10px}
+  .advicebox{background:var(--accent-soft);border-radius:12px;padding:14px 18px;margin-top:12px}
+  .advicebox h4{margin:0 0 6px;font-size:15px}
+  .advicebox p{margin:0;font-size:15px}
+  .whybox{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:14px 0;background:var(--surface)}
+  .whybox p{font-size:15px}
+  .whyitem{font-size:15px;margin:0 0 8px}
+  .scorerow{margin:0 0 10px}
+  .scorerow .lbl{font-size:14px;display:flex;justify-content:space-between}
+  .bar{height:10px;background:var(--accent-soft);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .taskbig{font-size:20px;font-weight:700;line-height:1.6;margin:6px 0 12px}
+  .firststep{background:var(--accent-soft);border-radius:12px;padding:14px 18px;margin:0 0 12px}
+  .firststep .fs-label{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 4px}
+  .firststep .fs-text{font-size:19px;font-weight:700;line-height:1.55;margin:0}
+  .checkin-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .checkin-btns button{border:1px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  .checkin-btns button.on{background:var(--accent);color:#fff}
+  .checkin-btns button.plain{border-color:var(--border);color:var(--dim);font-weight:400}
+  .dayrow{border-bottom:1px solid var(--border);padding:12px 0}
+  .dayrow:last-child{border-bottom:none}
+  .dayrow .dlabel{font-weight:700;font-size:14px;color:var(--accent)}
+  .dayrow .state{font-size:13px;color:var(--dim)}
+  .subbox{border:2px solid var(--accent);border-radius:14px;padding:18px 20px;margin:18px 0;background:var(--surface)}
+  .subbox h3{margin:0 0 8px;font-size:18px}
+  .subbox input[type=email]{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:16px;margin:6px 0 10px;font-family:inherit}
+  .plans{display:grid;gap:8px;margin:10px 0}
+  .plans label{display:block;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
+  .err{color:#b3261e;font-size:14px;min-height:1.4em}
+  .hidden{display:none}
+  footer{border-top:1px solid var(--border);margin-top:36px;padding:24px 0 8px;color:var(--dim);font-size:14px}
+  footer nav a{color:var(--dim);margin-right:16px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><a href="../index.html">NonZero<span>（ノンゼロ）</span></a></div>
+</header>
+
+<!-- 開始画面 -->
+<div id="view-start">
+  <p class="kicker">先延ばしで困っている人へ</p>
+  <h1>「今日こそやる」が夕方になってた人へ</h1>
+  <p>NonZeroは、先延ばしのタイプをチェックして、28日間「毎日2分の小さな一歩」を届けるアプリです。変えるのは意志の強さではなく、始め方です。クイズと結果は申し込みなしで見られて、28日チャレンジの最初の3日間は無料です。</p>
+  <p class="note">その習慣のパターンを、12の質問でチェックします（プラン調整の2問と合わせて全14問）。</p>
+  <div class="steps">
+    <div class="step"><b>1</b>タイプチェック／14の質問・約3分</div>
+    <div class="step"><b>2</b>タイプ結果／あなたの先延ばしタイプが分かる</div>
+    <div class="step"><b>3</b>28日スタート／最初の3日間は無料・カード登録不要</div>
+  </div>
+  <p><button class="btn" id="btn-start">先延ばしの14問チェックを始める（無料）</button></p>
+  <div class="freebox">
+    <h3>最初の3日間は無料です</h3>
+    <p>タイプチェックと結果は、申し込みなしで最後まで見られます。28日チャレンジのDay 1〜3は、このページで無料で使えます（カード登録は求めません）。</p>
+    <p>最初の3日間の記録は、使っている端末の中に保存されます。端末やブラウザを変えると引き継げません。</p>
+    <p>4日目以降を続けるには申し込みが必要です。無料期間だけでは自動で課金されません（カードを登録していないため）。</p>
+    <p>4日目以降は月額 ¥1,480／年額 ¥11,800（税込）から。</p>
+  </div>
+  <div class="medical">これは医療・診断ではありません。あなたの習慣の出方を知るためのチェックです。気持ちがつらくて日常生活に支障がある時は、このアプリに頼らず、医療機関や公的な相談窓口など専門家へ相談してください。</div>
+  <div id="start-resume" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0">続きから始められます</h3>
+      <p>この端末には、チェックの結果とチャレンジの記録が残っています。</p>
+      <p><button class="btn sub" id="btn-resume">私の28日プランを見る</button></p>
+    </div>
+  </div>
+</div>
+
+<!-- クイズ画面 -->
+<div id="view-quiz" class="hidden">
+  <p class="qcount" id="q-count"></p>
+  <p class="qtext" id="q-text"></p>
+  <p class="note hidden" id="q-adjust-note">ここからはプラン調整の質問です。タイプの判定には使わず、28日プランの進め方をあなたに合わせるために使います。</p>
+  <div class="choices" id="q-choices"></div>
+  <button class="backlink hidden" id="btn-back">前の質問に戻る</button>
+</div>
+
+<!-- 結果画面 -->
+<div id="view-result" class="hidden">
+  <p class="kicker">傾向チェック結果</p>
+  <h1>あなたのタイプは…</h1>
+  <p>これは性格の判定ではなく、今の習慣のパターンを知るためのチェックです。どのタイプも、あなたの強みとセットで読みます。</p>
+  <div class="card">
+    <span class="badge">あなたのタイプ</span>
+    <p class="typename" id="r-typename"></p>
+    <p id="r-desc"></p>
+    <div class="advicebox">
+      <h4>最初の一歩のヒント</h4>
+      <p id="r-advice"></p>
+    </div>
+  </div>
+  <div class="whybox">
+    <p><strong>なぜこのタイプになったか</strong></p>
+    <p id="r-why"></p>
+    <div id="r-whyitems"></div>
+    <p id="r-scene" class="note"></p>
+    <div id="r-scores" style="margin-top:12px"></div>
+  </div>
+  <p class="note">結果はここまで申し込みなしで見られます。このあと、このページで28日チャレンジの最初の3日間（Day 1〜3）が無料で始められます。記録はこの端末の中に保存されます。4日目以降を続けるには申し込みが必要です。</p>
+  <div class="medical">この傾向チェックは医療・診断ではありません。性格の傾向を知るための目安としてお使いください。心身の不調が強い場合や、つらさが長く続く場合は、無理をせず、医療機関や専門の相談窓口への相談も検討してください。</div>
+  <p>
+    <button class="btn" id="btn-toplan">私の28日プランを見る</button><br>
+    <button class="btn sub" id="btn-retry">もう一度クイズを受ける</button>
+  </p>
+  <div id="result-subscribe"></div>
+</div>
+
+<!-- チャレンジ画面 -->
+<div id="view-plan" class="hidden">
+  <p class="kicker">28日チャレンジ</p>
+  <h1 id="p-title"></h1>
+  <p>あなたのタイプに合わせた28日プランです。Day 1〜3のタスクはここで全部見られます。Day 4以降のタスクは、申し込み後に開きます。相手は性格ではなく、染み付いた習慣です。</p>
+  <div class="medical">これは医療・診断ではありません。あなたの習慣の出方を知るためのチェックです。気持ちがつらくて日常生活に支障がある時は、このアプリに頼らず、医療機関や公的な相談窓口など専門家へ相談してください。</div>
+  <div class="card">
+    <p id="p-desc" style="margin-bottom:0"></p>
+    <div class="advicebox">
+      <h4>最初の一歩のヒント</h4>
+      <p id="p-advice"></p>
+    </div>
+    <p class="note" id="p-adjust" style="margin-top:12px"></p>
+  </div>
+
+  <div class="card" id="today-card">
+    <p class="qcount" id="t-daylabel"></p>
+    <div class="firststep">
+      <p class="fs-label">まずこれだけ（2分でできる最初の一歩）</p>
+      <p class="fs-text" id="t-first"></p>
+    </div>
+    <p class="note" style="margin-bottom:2px">今日のタスク</p>
+    <p class="taskbig" id="t-task" style="font-size:17px"></p>
+    <div class="checkin-btns" id="t-btns">
+      <button data-act="done">できた！</button>
+      <button data-act="light">今日は軽くいく日</button>
+      <button data-act="rest">今日は休む</button>
+      <button data-act="clear" class="plain">記録を取り消す</button>
+    </div>
+    <p class="note" id="t-recorded"></p>
+    <p class="note">記録は1タップで完了します。過ぎた日の記録は下の一覧から付けられます。</p>
+  </div>
+
+  <div class="card hidden" id="day4-card">
+    <h3 style="margin-top:0">無料の3日間が終わりました</h3>
+    <p>Day 4以降のタスクは、申し込み後に開きます。お支払いの確認後、続きを開くためのコードをメールでお送りします。</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">28日の進み具合</h3>
+    <p class="note" id="p-progress"></p>
+    <div id="p-days"></div>
+    <p class="note" style="margin-top:12px">Day 4以降は申し込み後に見られます（4日目以降は有料です）。</p>
+    <p class="note">進み具合に合わせて「今日は軽くいく日」を自分で選べます。軽くいく日は、タスクを半分に割って最初の一歩だけにする日です。休むと決めた日も、自分の状態を見て下した判断として大切にしてください。各週の終わり（Day 7・14・21・28）には振り返りのタスクがあります。</p>
+  </div>
+
+  <div id="plan-subscribe"></div>
+  <p><button class="btn sub" id="btn-retry2">もう一度クイズを受ける</button></p>
+</div>
+
+<footer>
+  <nav>
+    <a href="../index.html">公式ページ</a>
+    <a href="../index.html#legal">特定商取引法に基づく表記</a>
+    <a href="../terms.html">利用規約</a>
+    <a href="../privacy.html">プライバシーポリシー</a>
+    <a href="../member/index.html">会員ページ（Day 4〜28）</a>
+  </nav>
+  <p>© 2026 NonZero</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+/* ===== アプリ（先延ばし）と同一のコンテンツ ===== */
+var TYPE_ORDER = ["deadline","perfect","overload","mood"];
+var QUESTIONS = [
+ {q:"大事な仕事や課題があるとき、あなたは？",c:["締切が迫るまでなかなか手をつけられない","始める前に計画や準備を完璧にしたくなる","やることが多すぎて、どこから手をつけるか固まる","「やる気が出たらやろう」と思っているうちに当日になる"]},
+ {q:"先延ばしした結果、いちばん多いのは？",c:["直前の追い込みで何とか間に合わせる","中途半端な仕上がりで自分を責める","他の用事に埋もれて存在を忘れる","結局やらずに、機会を逃す"]},
+ {q:"タスクを前にしたときの頭の中は？",c:["「まだ時間あるし」と余裕を感じている","失敗したらどうしようと考えている","あれもこれもと同時に浮かんで混乱する","面倒くさい、気が乗らないが先に立つ"]},
+ {q:"スマホや動画に手が伸びるのはどんなとき？",c:["締切が遠くて危機感がないとき","うまくできる自信がないとき","やることの多さに疲れたとき","なんとなく退屈なとき全般"]},
+ {q:"「今日こそやる」と決めた日の夜は？",c:["夜になって焦り出し、少しだけ進める","準備だけで終わって本題に入れていない","優先順位の低いものから片付けて終わる","明日に回して寝ることが多い"]},
+ {q:"先延ばしで一番困っていることは？",c:["いつもギリギリで心臓に悪い","自分への信頼が下がっていく","抜け漏れや忘れ物が増えた","やりたいことすら進まない"]},
+ {q:"やらなきゃいけないことを思い出すタイミングは？",c:["締切の前日や当日になってから","準備が整っていないことばかり気になるとき","他の用事をしている最中に次々と","寝る前や、ぼんやりしているとき"]},
+ {q:"タスクを細かく分けようとすると？",c:["分けるより、追い込まれた方が早いと感じる","分け方自体を完璧に考えてしまい時間がかかる","分けたそばから別の用事が割り込んでくる","分けたところで手が動かない"]},
+ {q:"人に頼まれた仕事はどうなる？",c:["自分のこと以上に締切を守ろうとする","期待以上のものを出そうとして時間がかかる","引き受けすぎて自分の分が圧迫される","返事はしたものの着手が遅れる"]},
+ {q:"朝、今日の予定を見たときの気持ちは？",c:["締切が近いもの以外は後回しでいいやと思う","段取りを考え直しているうちに午前が終わる","量の多さに圧倒されて固まる","今日は調子が出なさそうだと感じる"]},
+ {q:"タスクを終わらせたときの感想で多いのは？",c:["間に合った、という安堵感が一番大きい","もっと良くできたはず、と反省が先に来る","やっと1つ減った、という感覚","やればできるのに、を繰り返している気がする"]},
+ {q:"先延ばしをやめられた時期があるとすれば、その理由は？",c:["締切や約束が細かく設定されていた","完璧じゃなくていい場面だと割り切れた","やることが少なく、余裕があった","面白い・楽しいと感じる内容だった"]}
+];
+var ADJUST_QUESTIONS = [
+ {q:"先延ばしで一番困っている場面はどれですか？",c:["仕事の締切・提出物","勉強や資格の勉強","家事や生活の手続き","自分のための時間（趣味・副業など）"]},
+ {q:"チャレンジに1日どれくらい使えそうですか？",c:["5分くらい","10〜15分","30分くらい","1時間以上"]}
+];
+var ALL_QUESTIONS = QUESTIONS.concat(ADJUST_QUESTIONS);
+var TYPES = {
+ deadline:{name:"締切ドリブン型",desc:"危機感がエンジンになるタイプです。締切が遠いと動きにくいのは、能力の問題ではなく、「締切が近づいてから始める」という始め方の習慣が長く続いてきたからです。追い込まれたときの集中力は、あなたの確かな力です。",advice:"その集中力を日常でも使えるよう、カレンダーに「本当の締切」より前の、自分だけの小さな締切を置くことから始めます。締切を小さく刻む練習を、自分のペースで重ねていきます。"},
+ perfect:{name:"完璧主義ブロック型",desc:"「ちゃんとやりたい」という気持ちが強いタイプです。始める前に整えたくなるのは、ていねいさの表れでもあります。着手が重くなるのは性格ではなく、「完璧に整ってから始める」という染み付いた習慣のほうです。",advice:"「60点でまず出す練習」から始めます。完成を目指す前に、下書き・たたき台を先に作る手順に少しずつ慣れていきます。出すたびに、始め方の習慣が緩んでいきます。"},
+ overload:{name:"抱え込みパンク型",desc:"やることをたくさん抱え、どこから始めるかで止まりやすいタイプです。抱え込むほど真面目に向き合っている証でもあります。止まってしまうのは、量の多さに合わせた「全部を同時に考える」習慣が染み付いているからです。",advice:"全部を頭の中から出し、「今日やるのは3つだけ」に絞ることから始めます。減らすことは手を抜くことではなく、前に進むための前向きな選び方です。"},
+ mood:{name:"気分待ち型",desc:"気分が乗るのを待ってから始めようとするタイプです。実は、やる気は「始めたあと」に湧いてくることが多いものです。待ち続けてしまうのは性格ではなく、「気分が整ってから始める」という染み付いた習慣です。",advice:"「5分だけやる」ルールで、気分ではなくタイマーと手順に任せる始め方を練習します。5分動けた日は、その小さな一歩をしっかり数えていきましょう。"}
+};
+/* Day 1〜3 のみ（Day 4以降の課題はこのページには置かない） */
+var DAYS_FREE = [
+ "先延ばし中のタスクを全部紙やメモに書き出す（大小問わず、思いつくまま）",
+ "書き出した中から「10分以内で終わるもの」を1つだけ選んで片づける",
+ "いちばん気が重いタスクを「最初の5分だけ」やる。続きはやらなくてOK"
+];
+var FIRST_FREE = [
+ "紙とペンを手に取る（メモアプリを開くだけでもOK）",
+ "一覧の中から「いちばん小さそうなもの」に丸をつける",
+ "タイマーを5分にセットして、資料や画面を開く"
+];
+var WEEKS = [
+ {title:"気づく",desc:"先延ばし中のものを全部書き出し、自分のパターンとタイプのつまずき方を把握します。相手は性格ではなく習慣だと分かると、向き合い方がぐっと軽くなります。"},
+ {title:"小さく試す",desc:"5分着手・60点提出など、始め方を軽くする技を1日1つ試します。今日は軽くいく日も、自分で選べる選択肢として用意しています。"},
+ {title:"実生活で使う",desc:"疑似締切と予定への組み込みで、「そのうちやる」を「この時間に小さく始める」に変えていきます。できた日を数えながら進めます。"},
+ {title:"振り返る",desc:"28日間を振り返り、効いた技を絞って、来月も続けたい自分の型を仕上げます。休むと決めた日の判断も含めて、自分のペースを認める週です。"}
+];
+var LINK_MONTH = "https://buy.stripe.com/aFa8wObvwep83Sg4hR28803";
+var LINK_YEAR  = "https://buy.stripe.com/6oUaEW0QSa8S88w3dN28802";
+var LS_KEY = "nz_senzokubashi_v1";
+
+/* ===== 状態 ===== */
+function loadState(){
+  try{ var s = JSON.parse(localStorage.getItem(LS_KEY)); if(s && typeof s==="object") return s; }catch(e){}
+  return null;
+}
+function saveState(s){ try{ localStorage.setItem(LS_KEY, JSON.stringify(s)); }catch(e){} }
+var state = loadState();
+var quizAnswers = [];
+var quizIndex = 0;
+
+function $(id){ return document.getElementById(id); }
+function show(view){
+  ["view-start","view-quiz","view-result","view-plan"].forEach(function(v){ $(v).classList.toggle("hidden", v!==view); });
+  window.scrollTo(0,0);
+}
+function todayStr(d){ d = d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function currentDay(){
+  if(!state || !state.startDate) return 1;
+  var a = state.startDate.split("-"), b = todayStr().split("-");
+  var d1 = new Date(+a[0], +a[1]-1, +a[2]), d2 = new Date(+b[0], +b[1]-1, +b[2]);
+  return Math.floor((d2 - d1)/86400000) + 1;
+}
+function judge(answers){
+  var counts = {deadline:0,perfect:0,overload:0,mood:0};
+  for(var i=0;i<12;i++){ counts[TYPE_ORDER[answers[i]]]++; }
+  var best = TYPE_ORDER[0];
+  TYPE_ORDER.forEach(function(k){ if(counts[k] > counts[best]) best = k; });
+  return {typeKey:best, counts:counts};
+}
+
+/* ===== クイズ ===== */
+function renderQuestion(){
+  var item = ALL_QUESTIONS[quizIndex];
+  $("q-count").textContent = "質問 " + (quizIndex+1) + " / 14" + (quizIndex>=12 ? "（プラン調整の質問）" : "");
+  $("q-text").textContent = item.q;
+  $("q-adjust-note").classList.toggle("hidden", quizIndex!==12);
+  var box = $("q-choices"); box.innerHTML = "";
+  item.c.forEach(function(choice, ci){
+    var b = document.createElement("button");
+    b.className = "choice"; b.textContent = choice;
+    b.addEventListener("click", function(){
+      quizAnswers[quizIndex] = ci;
+      if(quizIndex < 13){ quizIndex++; renderQuestion(); }
+      else finishQuiz();
+    });
+    box.appendChild(b);
+  });
+  $("btn-back").classList.toggle("hidden", quizIndex===0);
+}
+function finishQuiz(){
+  var res = judge(quizAnswers);
+  var prev = state || {};
+  state = {
+    answers: quizAnswers.slice(),
+    typeKey: res.typeKey,
+    counts: res.counts,
+    startDate: prev.startDate || todayStr(),
+    checkins: prev.checkins || {}
+  };
+  saveState(state);
+  renderResult();
+  show("view-result");
+}
+function renderResult(){
+  var t = TYPES[state.typeKey];
+  $("r-typename").textContent = t.name;
+  $("r-desc").textContent = t.desc;
+  $("r-advice").textContent = t.advice;
+  var matched = [];
+  for(var i=0;i<12;i++){ if(TYPE_ORDER[state.answers[i]] === state.typeKey) matched.push(i); }
+  $("r-why").textContent = "全12問のうち、"+matched.length+"問で「"+t.name+"」の特徴と重なる答えを選んでいました。決め手になった答えの例です。";
+  var wbox = $("r-whyitems"); wbox.innerHTML = "";
+  matched.slice(0,3).forEach(function(i){
+    var p = document.createElement("p"); p.className = "whyitem";
+    p.textContent = "「"+QUESTIONS[i].q+"」／→ あなたの答え：「"+QUESTIONS[i].c[state.answers[i]]+"」";
+    wbox.appendChild(p);
+  });
+  var scene = ALL_QUESTIONS[12].c[state.answers[12]];
+  $("r-scene").textContent = "あなたが「一番困っている場面」に選んだのは「"+scene+"」。このタイプのつまずきは、その場面で出やすい傾向があります。";
+  var sbox = $("r-scores"); sbox.innerHTML = "";
+  TYPE_ORDER.forEach(function(k){
+    var pct = Math.round(state.counts[k]/12*100);
+    var row = document.createElement("div"); row.className = "scorerow";
+    row.innerHTML = "";
+    var lbl = document.createElement("div"); lbl.className = "lbl";
+    var s1 = document.createElement("span"); s1.textContent = TYPES[k].name;
+    var s2 = document.createElement("span"); s2.textContent = pct + "%";
+    lbl.appendChild(s1); lbl.appendChild(s2);
+    var bar = document.createElement("div"); bar.className = "bar";
+    var fill = document.createElement("i"); fill.style.width = pct + "%";
+    bar.appendChild(fill);
+    row.appendChild(lbl); row.appendChild(bar);
+    sbox.appendChild(row);
+  });
+  buildSubscribe($("result-subscribe"));
+}
+
+/* ===== 申し込み（メール→Payment Link） ===== */
+function buildSubscribe(container){
+  if(!container) return;
+  container.innerHTML = "";
+  var box = document.createElement("div"); box.className = "subbox";
+  var h = document.createElement("h3"); h.textContent = "4日目以降を続ける（申し込み）";
+  var p1 = document.createElement("p");
+  p1.textContent = "4日目以降は有料プランの申し込みが必要です。申し込みにはメールアドレスが必要です。お支払いの確認後、続きを開くためのコードをメールでお送りします。";
+  var p2 = document.createElement("p"); p2.className = "note";
+  p2.textContent = "月額 ¥1,480／年額 ¥11,800（いずれも税込）。有料プランは自動更新です。解約はいつでもできます（解約するとコードは失効します）。";
+  var email = document.createElement("input");
+  email.type = "email"; email.placeholder = "メールアドレス"; email.autocomplete = "email";
+  var plans = document.createElement("div"); plans.className = "plans";
+  var pid = "pl" + Math.random().toString(36).slice(2,8);
+  [["month","月額プラン ¥1,480／月（税込）"],["year","年額プラン ¥11,800／年（税込）"]].forEach(function(pl, i){
+    var lab = document.createElement("label");
+    var r = document.createElement("input");
+    r.type = "radio"; r.name = pid; r.value = pl[0]; if(i===0) r.checked = true;
+    lab.appendChild(r); lab.appendChild(document.createTextNode(" " + pl[1]));
+    plans.appendChild(lab);
+  });
+  var err = document.createElement("p"); err.className = "err";
+  var btn = document.createElement("button"); btn.className = "btn"; btn.textContent = "申し込む（Stripeの決済ページへ）";
+  btn.addEventListener("click", function(){
+    var em = email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ err.textContent = "メールアドレスの形をご確認ください。"; return; }
+    var plan = box.querySelector("input[name='"+pid+"']:checked").value;
+    var base = plan === "year" ? LINK_YEAR : LINK_MONTH;
+    var url = base + "?prefilled_email=" + encodeURIComponent(em) + "&client_reference_id=" + encodeURIComponent(em);
+    window.location.href = url;
+  });
+  box.appendChild(h); box.appendChild(p1); box.appendChild(p2);
+  box.appendChild(email); box.appendChild(plans); box.appendChild(err); box.appendChild(btn);
+  container.appendChild(box);
+}
+
+/* ===== チャレンジ（Day 1〜3） ===== */
+var STATE_LABEL = {done:"できた", light:"軽くいく日", rest:"休む日"};
+var RECORDED_MSG = {
+ done:"「できた」で記録済みです。その一歩が今日をゼロにしませんでした。",
+ light:"「今日は軽くいく日」で記録済みです。最初の一歩だけにする日も、立派な進め方です。",
+ rest:"「今日は休む」で記録済みです。休むと決めた日も、自分の状態を見た判断として数えます。"
+};
+function setCheckin(day, val){
+  if(!state) return;
+  if(val) state.checkins[day] = val; else delete state.checkins[day];
+  saveState(state);
+  renderPlan();
+}
+function renderPlan(){
+  var t = TYPES[state.typeKey];
+  var day = currentDay();
+  $("p-title").textContent = t.name + "向けプラン";
+  $("p-desc").textContent = t.desc;
+  $("p-advice").textContent = t.advice;
+  var scene = ALL_QUESTIONS[12].c[state.answers[12]];
+  var pace = ALL_QUESTIONS[13].c[state.answers[13]];
+  $("p-adjust").textContent = "一番困っている場面：「"+scene+"」。タスクはその場面を意識して進めます。タスクは1日1つ、この時間で終わる大きさになっています。／あなたのペース：1日"+pace+"が目安です。";
+  /* 今日カード */
+  var inFree = day>=1 && day<=3;
+  $("today-card").classList.toggle("hidden", !inFree);
+  $("day4-card").classList.toggle("hidden", inFree);
+  if(inFree){
+    var wk = WEEKS[Math.floor((day-1)/7)];
+    $("t-daylabel").textContent = "Day " + day + " / 28 ・ " + wk.title + "の週";
+    $("t-first").textContent = FIRST_FREE[day-1];
+    $("t-task").textContent = DAYS_FREE[day-1];
+    var cur = state.checkins[day];
+    $("t-recorded").textContent = cur ? RECORDED_MSG[cur] : "";
+    Array.prototype.forEach.call($("t-btns").querySelectorAll("button"), function(b){
+      b.classList.toggle("on", b.getAttribute("data-act") === cur);
+    });
+  }
+  /* 進み具合と一覧（Day 1〜3） */
+  var counted = Object.keys(state.checkins).length;
+  $("p-progress").textContent = "ゼロにしなかった日 " + counted + " / 28日（このページで記録できるのは Day 1〜3 です）";
+  var list = $("p-days"); list.innerHTML = "";
+  for(var d=1; d<=3; d++){
+    (function(d){
+      var row = document.createElement("div"); row.className = "dayrow";
+      var lab = document.createElement("div");
+      var dl = document.createElement("span"); dl.className = "dlabel"; dl.textContent = "Day " + d;
+      var st = document.createElement("span"); st.className = "state";
+      var parts = [];
+      if(state.checkins[d]) parts.push(STATE_LABEL[state.checkins[d]]);
+      if(d === day) parts.push("今日");
+      st.textContent = parts.length ? "（" + parts.join("・") + "）" : "";
+      lab.appendChild(dl); lab.appendChild(st);
+      var task = document.createElement("div"); task.textContent = DAYS_FREE[d-1];
+      var fs = document.createElement("div"); fs.className = "note"; fs.textContent = "まずこれだけ：" + FIRST_FREE[d-1];
+      row.appendChild(lab); row.appendChild(task); row.appendChild(fs);
+      if(d <= day){
+        var btns = document.createElement("div"); btns.className = "checkin-btns";
+        [["done","できた"],["light","軽くいく"],["rest","休む"],["clear","取消"]].forEach(function(pair){
+          var b = document.createElement("button");
+          b.textContent = pair[1];
+          if(pair[0]==="clear") b.className = "plain";
+          if(state.checkins[d] === pair[0]) b.classList.add("on");
+          b.addEventListener("click", function(){ setCheckin(d, pair[0]==="clear" ? null : pair[0]); });
+          btns.appendChild(b);
+        });
+        row.appendChild(btns);
+      }
+      list.appendChild(row);
+    })(d);
+  }
+  buildSubscribe($("plan-subscribe"));
+}
+
+/* ===== イベント ===== */
+$("btn-start").addEventListener("click", function(){
+  quizAnswers = []; quizIndex = 0; renderQuestion(); show("view-quiz");
+});
+$("btn-back").addEventListener("click", function(){
+  if(quizIndex > 0){ quizIndex--; renderQuestion(); }
+});
+function retry(){
+  quizAnswers = []; quizIndex = 0; renderQuestion(); show("view-quiz");
+}
+$("btn-retry").addEventListener("click", retry);
+$("btn-retry2").addEventListener("click", retry);
+$("btn-toplan").addEventListener("click", function(){ renderPlan(); show("view-plan"); });
+$("btn-resume").addEventListener("click", function(){ renderPlan(); show("view-plan"); });
+Array.prototype.forEach.call($("t-btns").querySelectorAll("button"), function(b){
+  b.addEventListener("click", function(){
+    var act = b.getAttribute("data-act");
+    setCheckin(currentDay(), act === "clear" ? null : act);
+  });
+});
+if(state && state.typeKey){ $("start-resume").classList.remove("hidden"); }
+</script>
+</body>
+</html>

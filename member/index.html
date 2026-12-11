@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会員ページ（Day 4〜28）｜NonZero（ノンゼロ）</title>
+<meta name="description" content="NonZero 先延ばしプログラムの会員ページ。お支払いの確認後にお送りしたアクセスコードで、28日チャレンジのDay 4〜28が開きます。">
+<style>
+  :root{--bg:#f7f3ec;--surface:#fffdf9;--text:#2e2620;--dim:#6f6156;--accent:#b85c28;--accent-soft:#f9e9dc;--border:#e5dacb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 48px}
+  header{padding:28px 0 8px}
+  .logo{font-weight:700;font-size:20px;letter-spacing:.02em}
+  .logo span{color:var(--accent)}
+  .logo a{color:inherit;text-decoration:none}
+  h1{font-size:26px;line-height:1.45;margin:0 0 14px}
+  h2{font-size:20px;line-height:1.5;margin:24px 0 6px}
+  p{margin:0 0 12px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:0 0 14px}
+  .note{font-size:14px;color:var(--dim)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;border-radius:999px;padding:12px 28px;margin:8px 0;border:none;font-size:16px;cursor:pointer;font-family:inherit}
+  input[type=text]{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:17px;margin:6px 0 10px;font-family:inherit;letter-spacing:.08em;text-transform:uppercase}
+  .err{color:#b3261e;font-size:14px;min-height:1.4em}
+  .weekdesc{color:var(--dim);font-size:15px;margin:0 0 8px}
+  .dayrow{border-bottom:1px solid var(--border);padding:12px 0}
+  .dayrow:last-child{border-bottom:none}
+  .dayrow .dlabel{font-weight:700;font-size:14px;color:var(--accent)}
+  .firststep{background:var(--accent-soft);border-radius:10px;padding:8px 14px;margin-top:6px;font-size:15px}
+  .firststep b{color:var(--accent);font-size:13px;display:block}
+  .hidden{display:none}
+  .medical{border:1px solid var(--border);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--dim);margin:18px 0}
+  footer{border-top:1px solid var(--border);margin-top:36px;padding:24px 0 8px;color:var(--dim);font-size:14px}
+  footer nav a{color:var(--dim);margin-right:16px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><a href="../index.html">NonZero<span>（ノンゼロ）</span></a></div>
+</header>
+
+<h1>会員ページ（Day 4〜28）</h1>
+<p>先延ばしプログラムの続き（Day 4〜28）はこちらです。お支払いの確認後、メールでお送りしたアクセスコードを入力してください。</p>
+
+<div class="card" id="gate">
+  <p style="margin-bottom:4px"><strong>アクセスコード</strong></p>
+  <input type="text" id="code" placeholder="NZ-XXXX-XXXX" autocomplete="off" autocapitalize="characters">
+  <p class="err" id="err"></p>
+  <p><button class="btn" id="btn-open">Day 4〜28を開く</button></p>
+  <p class="note">コードは、お申し込みのメールアドレス宛てに、お支払いの確認が取れたあとお送りします。解約するとコードは失効します。</p>
+  <p class="note">コードが届かない・開けない場合は、<a href="mailto:nonzero701@gmail.com">nonzero701@gmail.com</a> へご連絡ください。お支払いを再確認のうえ、ご案内します。</p>
+</div>
+
+<div id="content" class="hidden">
+  <p class="note">1日1つ、自分のペースで進めてください。「今日は軽くいく日」は、タスクを半分に割って最初の一歩（まずこれだけ）だけにする日です。休むと決めた日も、自分の状態を見て下した判断として大切にしてください。</p>
+  <div id="weeks"></div>
+  <div class="medical">これは医療・診断ではありません。あなたの習慣の出方を知るためのプログラムです。気持ちがつらくて日常生活に支障がある時は、このプログラムに頼らず、医療機関や公的な相談窓口など専門家へ相談してください。</div>
+</div>
+
+<footer>
+  <nav>
+    <a href="../index.html">公式ページ</a>
+    <a href="../quiz/index.html">14問チェック（無料）</a>
+    <a href="../index.html#legal">特定商取引法に基づく表記</a>
+    <a href="../terms.html">利用規約</a>
+    <a href="../privacy.html">プライバシーポリシー</a>
+  </nav>
+  <p>© 2026 NonZero</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+/* 有効コードの SHA-256 ハッシュ（コード自体はこのページには書かない） */
+var VALID_HASHES = [
+ "5c55039641912beda969d0d81bc0010654f65f42753d4a9de843d7fe5bad0c07",
+ "b745701060b1a9237bdaf9e300e29f6aeafe5f8e4dcccf8fa3561d161b965a7e",
+ "6fe66279d1f1fcbce613efcf70c0b274fcc914a421f4369281435e0e2fb83965"
+];
+/* Day 4〜28 の課題と「まずこれだけ」（アプリと同一） */
+var WEEKS = [
+ {title:"気づく",desc:"先延ばし中のものを全部書き出し、自分のパターンとタイプのつまずき方を把握します。相手は性格ではなく習慣だと分かると、向き合い方がぐっと軽くなります。",from:4,to:7},
+ {title:"小さく試す",desc:"5分着手・60点提出など、始め方を軽くする技を1日1つ試します。今日は軽くいく日も、自分で選べる選択肢として用意しています。",from:8,to:14},
+ {title:"実生活で使う",desc:"疑似締切と予定への組み込みで、「そのうちやる」を「この時間に小さく始める」に変えていきます。できた日を数えながら進めます。",from:15,to:21},
+ {title:"振り返る",desc:"28日間を振り返り、効いた技を絞って、来月も続けたい自分の型を仕上げます。休むと決めた日の判断も含めて、自分のペースを認める週です。",from:22,to:28}
+];
+var DAYS = {
+ 4:["明日の予定に、着手したいタスクの「開始時刻」だけを入れる","カレンダーアプリを開いて、明日の空き時間を1つ見る"],
+ 5:["作業場所のスマホを裏返し＋通知オフにして15分だけ集中する","スマホを裏返して、椅子に座り直す"],
+ 6:["終わったタスクに線を引いて、今週できたことを数える","終わったタスクを1つ思い浮かべる"],
+ 7:["振り返り：先延ばししそうになった瞬間と、そのとき何をしたかをメモする","メモアプリを開いて、今日の日付を書く"],
+ 8:["「5分だけやる」タイマー法を、いちばん気が重いタスクで試す","タイマーを5分にセットする"],
+ 9:["タスクを「15分で終わる大きさ」に割って、最初の1つだけやる","タスクを紙に1行で書く"],
+ 10:["作業の前に「終わったらやるごほうび」を1つ決めておく","ごほうびを1つ、言葉にして決める"],
+ 11:["スマホを別の部屋に置いて、25分だけ集中する回を作る","スマホを持って、別の部屋の入口まで行く"],
+ 12:["「60点で出す」と決めて、下書きやたたき台を先に作る","「60点で出す」とメモに書く"],
+ 13:["明日の最初の一歩を、寝る前にメモへ1行だけ書く","メモアプリを開いて、明日の日付を書く"],
+ 14:["振り返り：今週効いた「小さく始める技」をベスト3でメモする","今週の記録をざっと眺める"],
+ 15:["実際の締切のあるタスクに、自分だけの疑似締切を設定する","締切のあるタスクを1つ選ぶ"],
+ 16:["カレンダーに「着手する時間」を予定として入れ、その通りに始める","カレンダーアプリを開く"],
+ 17:["先延ばししそうになったら、5分タイマーをその場で起動する","スマホのタイマー画面を開く"],
+ 18:["人に「いつまでにやる」と宣言して、締切を外付けにする","宣言する相手を1人決める"],
+ 19:["溜まっている小さなタスクを3つ、まとめて片づける","溜まっている小さなタスクを3つ書き出す"],
+ 20:["作業環境を整える：始める前の儀式（飲み物・タイマー・通知オフ）を固定する","飲み物を用意して、机に座る"],
+ 21:["振り返り：実生活で使えた技をメモし、今日は軽くいく日に試したい工夫を1つ選ぶ","28日間の記録をざっと眺める"],
+ 22:["28日間の記録を見返し、先延ばしが減ったタスクの種類を数える","記録を開いて、最初の週を見る"],
+ 23:["自分のタイプの「つまずきパターン」を3行で書き出す","メモに「つまずきパターン」と見出しを書く"],
+ 24:["足踏みした日を1つ選び、最初の一歩をもっと小さくする工夫を決める","足踏みした日を1つ思い出す"],
+ 25:["来月も続ける技を2つに絞り、やる場面（いつ・どこで）を決める","効いた技を2つ、声に出して言ってみる"],
+ 26:["疑似締切と予定の組み込みを、来週のカレンダーに先に入れておく","カレンダーで来週の予定を眺める"],
+ 27:["「また先延ばししそう」な未来の自分への手紙（対処法つき）を書く","便箋かメモを開いて「未来の自分へ」と書く"],
+ 28:["最終振り返り：28日前の自分と比べて変わった点を3つ書く","28日間の記録を最初から眺める"]
+};
+function $(id){ return document.getElementById(id); }
+function renderContent(){
+  var wrap = $("weeks"); wrap.innerHTML = "";
+  WEEKS.forEach(function(w, wi){
+    var h = document.createElement("h2");
+    h.textContent = (wi+1) + "週目『" + w.title + "』";
+    var desc = document.createElement("p"); desc.className = "weekdesc"; desc.textContent = w.desc;
+    var card = document.createElement("div"); card.className = "card";
+    for(var d = w.from; d <= w.to; d++){
+      if(d < 4) continue;
+      var row = document.createElement("div"); row.className = "dayrow";
+      var lab = document.createElement("div"); lab.className = "dlabel"; lab.textContent = "Day " + d;
+      var task = document.createElement("div"); task.textContent = DAYS[d][0];
+      var fs = document.createElement("div"); fs.className = "firststep";
+      var b = document.createElement("b"); b.textContent = "まずこれだけ";
+      fs.appendChild(b); fs.appendChild(document.createTextNode(DAYS[d][1]));
+      row.appendChild(lab); row.appendChild(task); row.appendChild(fs);
+      card.appendChild(row);
+    }
+    wrap.appendChild(h); wrap.appendChild(desc); wrap.appendChild(card);
+  });
+}
+function openContent(){
+  $("gate").classList.add("hidden");
+  $("content").classList.remove("hidden");
+  renderContent();
+}
+async function sha256hex(text){
+  var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.prototype.map.call(new Uint8Array(buf), function(x){ return x.toString(16).padStart(2,"0"); }).join("");
+}
+$("btn-open").addEventListener("click", async function(){
+  var code = $("code").value.trim().toUpperCase();
+  $("err").textContent = "";
+  if(!code){ $("err").textContent = "コードを入力してください。"; return; }
+  var h = await sha256hex(code);
+  if(VALID_HASHES.indexOf(h) >= 0){
+    try{ sessionStorage.setItem("nz_member_ok","1"); }catch(e){}
+    openContent();
+  } else {
+    $("err").textContent = "このコードでは開けませんでした。メールで届いたコードをご確認ください。";
+  }
+});
+$("code").addEventListener("keydown", function(e){ if(e.key === "Enter"){ $("btn-open").click(); } });
+try{ if(sessionStorage.getItem("nz_member_ok") === "1"){ openContent(); } }catch(e){}
+</script>
+</body>
+</html>
